@@ -36,14 +36,14 @@ dialog{margin:auto;width:min(92%,500px);max-height:90svh;border:2px solid #f2bd6
 <div class="tools"><label><input type="checkbox" id="unique">不重复</label><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重开一轮</button></div><p id="note"></p>
 </main>
 <footer>✧ HAPPY NEW YEAR ✧</footer>
-<dialog id="bank"><h2>我的词库<button class="close" aria-label="关闭">×</button></h2><p>输入或粘贴中文词语，用换行、空格、逗号或顿号分隔。重复词只保留一次。</p><textarea id="words" aria-label="中文词库" placeholder="烟花、许愿、团圆"></textarea><div class="row"><small id="size"></small><button id="sample">示例词库</button><button id="clear">清空输入</button></div><p>词库保存在当前浏览器，修改词库后将开始新一轮。</p><div class="row"><button class="cancel">取消</button><button id="save" class="ok">保存词库</button></div></dialog>
+<dialog id="bank"><h2>我的词库<button class="close" aria-label="关闭">×</button></h2><p>输入或粘贴中文词语，用换行、空格、逗号或顿号分隔。重复词只保留一次。</p><textarea id="words" aria-label="中文词库" placeholder="女娲补天、遛狗、睡懒觉"></textarea><div class="row"><small id="size"></small><button id="sample">恢复内置词库</button><button id="clear">清空输入</button></div><p>词库保存在当前浏览器，修改词库后将开始新一轮。</p><div class="row"><button class="cancel">取消</button><button id="save" class="ok">保存词库</button></div></dialog>
 <dialog id="log"><h2>本轮抽词记录<button class="close" aria-label="关闭">×</button></h2><p id="desc"></p><div id="list"></div></dialog>
 <div id="alert" role="status"></div>
 <script>
-const $=id=>document.getElementById(id),sample='烟花、年夜饭、倒计时、红围巾、雪人、许愿、热奶茶、团圆、心想事成、金色、灯笼、锦鲤、冰糖葫芦、掌声、跨年、好运、初雪、祝福、元旦晚会、礼物、明信片、欢呼、流星、日出'
+const $=id=>document.getElementById(id),sample='女娲补天、遛狗、睡懒觉、坐地铁、企鹅、树懒、奶龙、蜘蛛侠、猪猪侠、哈利波特、奥特曼、懒羊羊、鸡飞狗跳、掩耳盗铃、画蛇添足、狐假虎威、手舞足蹈、东张西望、狼吞虎咽、捧腹大笑、张牙舞爪、眉飞色舞、盲人摸象、闻鸡起舞、井底之蛙、对牛弹琴、一箭双雕、失恋、自恋、迟到、左右为难、口是心非、一波三折、画饼充饥、眉来眼去、螳螂捕蝉、黄雀在后、掩人耳目、商鞅、路易十六、防晒霜、马佳、猴子、《如愿》、《这世界有那么多人》、燕歌行、狼人杀、我拉杆呢！？、张楚峰、重说、刘霁月、Sally、秦始皇、爸爸、儿子、爷爷、孙子、大哥、西门、文质彬彬、19号扣一分！、蛙泳亚军、酸菜鱼、搅屎棍、虚伪、瞻前顾后、《嘉宾》、《山雀》、圆锥曲线、头塞到位斗里！、屈伸、王卫红、so-sleepy！'
 const split=s=>[...new Set(s.split(/[，,、；;\s]+/).filter(Boolean))]
 let state={bank:split(sample),log:[],unique:true},busy=false,timer
-try{let v=JSON.parse(localStorage.getItem('yuandan27'));if(v?.bank?.length&&Array.isArray(v.log))state=v}catch{}
+try{let v=JSON.parse(localStorage.getItem('yuandan27-class-73-v1'));if(v?.bank?.length&&Array.isArray(v.log))state=v}catch{}
 const remain=()=>{const seen=new Set(state.log);return state.bank.filter(x=>!seen.has(x))}
 function message(s){$('alert').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',2500)}
 function refresh(){
@@ -52,7 +52,7 @@ function refresh(){
  $('label').textContent=n?'第 '+n+' 签':'新年第一签'
  $('total').textContent=state.bank.length;$('count').textContent=n;$('left').textContent=state.unique?'剩余 '+l+' 词':'可重复'
  $('unique').checked=state.unique;$('action').textContent=state.unique&&!l?'新一轮 · 抽词':n?'再抽一个':'随机抽词'
- try{localStorage.setItem('yuandan27',JSON.stringify(state))}catch{$('note').textContent='本机存储不可用，请保留词库副本'}
+ try{localStorage.setItem('yuandan27-class-73-v1',JSON.stringify(state))}catch{$('note').textContent='本机存储不可用，请保留词库副本'}
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 function burst(){
